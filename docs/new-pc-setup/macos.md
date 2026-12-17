@@ -5,22 +5,20 @@
 - Google Chrome
 - VS Code
 
-## Disable Command-W in Visual Studio Code
+## Remap Command-Q in Visual Studio Code
 
 1. In VS Code, press **Shift-Command-P** to open the Command Palette.
 2. Run **Preferences: Open Keyboard Shortcuts (JSON)**.
-3. Add the following binding. If the file already has entries, add the object at the end of the existing array and separate it from the previous entry with a comma.
+3. Add the following bindings. If the file already has entries, add the objects to the existing array and separate them from other entries with commas. Replace any earlier custom **Command-Q** bindings.
 
-   ```json
-   [
-       {
-           "key": "cmd+w",
-           "command": "noop"
-       }
-   ]
-   ```
+    ```json
+    [
+        { "key": "cmd+q", "command": "-workbench.action.quit" },
+        { "key": "cmd+q", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001bq" }, "when": "terminalFocus" }
+    ]
+    ```
 
-4. Save the file. Open an empty editor tab and press **Command-W** to verify that the tab stays open. You can still close it with the tab's **×** button.
+4. Save the file. With the integrated terminal focused, **Command-Q** sends Escape followed by lowercase `q` (hex `1B 71`), like **Alt-Q** in a Windows VS Code terminal. **Command-Q** no longer quits VS Code; use **Code > Quit Visual Studio Code** instead.
 
 For the default VS Code profile, the file is at `~/Library/Application Support/Code/User/keybindings.json`.
 
@@ -87,3 +85,9 @@ To restore the warning, run the same command with `-bool NO` instead of `-bool Y
 
 1. Open **Apple menu > System Settings > Trackpad**.
 2. Under **Point & Click**, turn off **Look up & data detectors**.
+
+## Make the Terminal background black
+
+1. Open **Terminal > Settings > Profiles** and select your default profile.
+2. Under **Text**, click the background color next to **Color & Effects**.
+3. Choose **Color Sliders > Grayscale Slider**, set **Brightness** to 0%, and set **Opacity** to 100%.
