@@ -2,21 +2,42 @@
 
 ## Instructions for zsh
 
-1. Source .dotfiles/.zshrc
-2. Follow the powerlevel10k setup instructions
-3. Put `source ~/.dotfiles/.zshrc` at the top of your .zshrc file
-4. Install zoxide (`brew install zoxide` or with your linux package manager)
-5. Install fzf
-6. Install tmux
-7. Install nvim
+Install zsh, Git, fzf (a version that supports `fzf --zsh`), zoxide, tmux, and Neovim before loading the config. On macOS with Homebrew:
+
+```sh
+brew install zsh git fzf zoxide tmux neovim coreutils fd
+```
+
+On Linux, install these with your package manager. If its fzf is too old for `fzf --zsh`, install a newer version. GNU `ls` is required by the aliases and fzf previews.
+
+Clone this repository to the path used by the config:
+
+```sh
+git clone https://github.com/MaxMcKelvey/.dotfiles.git ~/.dotfiles
+```
+
+Add the following to `~/.zshrc` (keep any existing settings you need). On macOS, put the coreutils PATH line before the source line so `ls` resolves to GNU ls. Ensure Homebrew is on PATH first; omit the PATH line on Linux.
+
+```sh
+export PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"
+source ~/.dotfiles/.zshrc
+```
+
+Start a new zsh session. With Git and network access, the config installs Zinit and loads Powerlevel10k and the plugins automatically. Complete the Powerlevel10k wizard; configure a compatible Nerd Font in your terminal if prompted. Run `p10k configure` to rerun it.
 
 ## Instructions for nvim
 
-1. `ln -s ~/.dotfiles/.config/nvim ~/.config/nvim` to softlink your nvim config into your .config dir
-2. `n .` to open neovim
-3. `git clone --depth 1 https://github.com/wbthomason/packer.nvim ~/.local/share/nvim/site/pack/packer/start/packer.nvim`
-4. `:q` and `n .` to reopen neovim
-5. `:PackerSync` to install packages with packer
+Back up any existing `~/.config/nvim` first. Install Neovim and Git, then link the config and install packer before opening Neovim:
+
+```sh
+mkdir -p ~/.config
+ln -s ~/.dotfiles/.config/nvim ~/.config/nvim
+mkdir -p ~/.local/share/nvim/site/pack/packer/start
+git clone --depth 1 https://github.com/wbthomason/packer.nvim ~/.local/share/nvim/site/pack/packer/start/packer.nvim
+git clone --depth 1 https://github.com/miikanissi/modus-themes.nvim ~/.local/share/nvim/site/pack/packer/start/modus-themes.nvim
+```
+
+The config applies the Modus colorscheme during startup, so install it before the first run. Open `nvim` (or `n` after loading the zsh config), run `:PackerSync`, wait for it to finish, and restart Neovim. A C compiler is needed for Treesitter parsers; install ripgrep for Telescope's live grep.
 
 ### Work Config
 
@@ -29,15 +50,6 @@ NO_TREESITTER = true -- disables treesitter for your user (good if you can't dow
 ```
 
 And then add whatever else you'd like!
-
-### GitHub Copilot
-
-```
-git clone --depth=1 https://github.com/github/copilot.vim.git \
-  ~/.config/nvim/pack/github/start/copilot.vim
-```
-
-Start Neovim and invoke `:Copilot setup`
 
 ## prmon (PR dashboard)
 
@@ -62,31 +74,40 @@ Python 3 (standard library) and the GitHub CLI (`gh auth login`). `.zshrc` adds 
 
 ## Instructions for tmux
 
-1. `ln -s ~/.dotfiles/.tmux.conf ~/.tmux.conf`
-2. run `tmux` to start your tmux session
+Install tmux, Git, and zsh first. The config sets `/usr/bin/zsh` as tmux's default shell; adjust that path if zsh is elsewhere. Back up any existing `~/.tmux.conf`, then link the config and install TPM:
+
+```sh
+ln -s ~/.dotfiles/.tmux.conf ~/.tmux.conf
+mkdir -p ~/.tmux/plugins
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+Start `tmux` (or run `tmux source-file ~/.tmux.conf` in an existing session). Press `Ctrl-Space`, release it, then press `I` (Shift-i) to install the configured plugins with TPM. The prefix is `Ctrl-Space`, not the default `Ctrl-b`.
 
 <br/>
 ---
 
 ## Condensed instructions for Ubuntu
 
+Install these packages, then follow the zsh, Neovim, and tmux sections above. The Neovim PPA supplies a newer stable release:
+
 ```sh
 sudo apt update
+sudo apt install -y software-properties-common
 sudo add-apt-repository ppa:neovim-ppa/stable
-sudo apt install zsh build-essential neovim tmux fzf zoxide -y
-
-# if you also need node
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt install -y nodejs
+sudo apt update
+sudo apt install -y git zsh build-essential neovim tmux fzf zoxide ripgrep fd-find
 ```
+
+Check that `fzf --zsh` works; if the Ubuntu package is too old, install a newer fzf. If you need Node.js, install a supported LTS version using the official Node.js instructions.
 
 ## Caps Lock to Escape Instructions (Windows)
 
 Go to [https://www.autohotkey.com/](https://www.autohotkey.com/), download V2, and do the installation.
 
-Right click in finder, and click new -> autohotkey script.
+In File Explorer, right-click and choose New → AutoHotkey Script.
 
-Open with terminal and paste in:
+Open the script in a text editor, paste the following, and save it:
 
 ```ahk
 #Requires AutoHotkey v2.0

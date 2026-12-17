@@ -88,3 +88,14 @@ bindkey '^I' expand-or-complete # use fzf-tab for tab behavior
 # Shell integrations
 source <(fzf --zsh)
 eval "$(zoxide init --cmd cd zsh)"
+
+# Make Ubuntu's fd-find command available as fd.
+if (( $+commands[fdfind] )); then
+  mkdir -p "$HOME/.local/bin"
+  if [[ ! -e "$HOME/.local/bin/fd" && ! -L "$HOME/.local/bin/fd" ]]; then
+    ln -s "${commands[fdfind]}" "$HOME/.local/bin/fd"
+  fi
+  if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+    export PATH="$HOME/.local/bin:$PATH"
+  fi
+fi
