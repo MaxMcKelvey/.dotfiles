@@ -27,17 +27,27 @@ Start a new zsh session. With Git and network access, the config installs Zinit 
 
 ## Instructions for nvim
 
-Back up any existing `~/.config/nvim` first. Install Neovim and Git, then link the config and install packer before opening Neovim:
+Back up any existing `~/.config/nvim` first. Install Neovim 0.12.0 or later and Git, then link the config:
 
 ```sh
 mkdir -p ~/.config
 ln -s ~/.dotfiles/.config/nvim ~/.config/nvim
-mkdir -p ~/.local/share/nvim/site/pack/packer/start
-git clone --depth 1 https://github.com/wbthomason/packer.nvim ~/.local/share/nvim/site/pack/packer/start/packer.nvim
-git clone --depth 1 https://github.com/miikanissi/modus-themes.nvim ~/.local/share/nvim/site/pack/packer/start/modus-themes.nvim
 ```
 
-The config applies the Modus colorscheme during startup, so install it before the first run. Open `nvim` (or `n` after loading the zsh config), run `:PackerSync`, wait for it to finish, and restart Neovim. A C compiler is needed for Treesitter parsers; install ripgrep for Telescope's live grep.
+If migrating from Packer, move `~/.local/share/nvim/site/pack/packer` and any `~/.config/nvim/plugin/packer_compiled.lua` to backups outside Neovim's runtime path before starting, so the old plugins are not loaded alongside lazy.nvim.
+
+Open `nvim` (or `n` after loading the zsh config) with Git and network access. The config bootstraps lazy.nvim and installs the plugins automatically. Wait for installation to finish, then restart Neovim. Use `:Lazy sync` to install or update plugins later. Treesitter requires a C compiler and tree-sitter-cli 0.26.1 or later; install ripgrep for Telescope's live grep.
+
+LuaSnip is installed automatically by lazy.nvim for completion snippets. On macOS, install the Treesitter CLI with Homebrew:
+
+```sh
+brew install tree-sitter-cli
+```
+
+On Linux, install tree-sitter-cli 0.26.1 or later with your package manager.
+
+Configured Tree-sitter parsers install automatically on startup. For other languages, use `:TSInstall <language>`.
+
 
 ### Work Config
 
