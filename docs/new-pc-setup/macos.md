@@ -5,6 +5,12 @@
 - Google Chrome
 - VS Code
 
+## Install JetBrainsMono Nerd Font
+
+```bash
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
 ## Remap Command-Q in Visual Studio Code
 
 1. In VS Code, press **Shift-Command-P** to open the Command Palette.
@@ -28,7 +34,24 @@ For the default VS Code profile, the file is at `~/Library/Application Support/C
 2. Add the following setting inside the top-level object. If `workbench.colorCustomizations` already exists, add these color entries to that object instead of creating a duplicate. Separate entries with commas.
 
 ```json
-"workbench.colorCustomizations": {
+{
+    "terminal.integrated.sendKeybindingsToShell": true,
+    "terminal.integrated.allowChords": false,
+    "terminal.integrated.defaultProfile.osx": "bash",
+    "terminal.integrated.profiles.osx": {
+        "bash": {
+            "path": "/bin/bash"
+        }
+    },
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono', Menlo, monospace",
+
+    "workbench.secondarySideBar.defaultVisibility": "visible",
+    "workbench.view.alwaysShowHeaderActions": true,
+    "workbench.statusBar.visible": false,
+    "workbench.activityBar.location": "hidden",
+    // "workbench.colorTheme": "Dark Modern",
+
+    "workbench.colorCustomizations": {
         "editor.background": "#000000",
         "terminal.background": "#000000",
         "titleBar.activeBackground": "#000000",
@@ -54,6 +77,17 @@ For the default VS Code profile, the file is at `~/Library/Application Support/C
         "menu.background": "#000000",
         "notifications.background": "#000000",
         "notificationCenterHeader.background": "#000000"
+    },
+
+    "window.titleBarStyle": "custom",
+
+    "git.blame.statusBarItem.enabled": true,
+    "git.blame.editorDecoration.enabled": true,
+
+    "update.showReleaseNotes": false,
+    "update.mode": "none",
+
+    "diffEditor.ignoreTrimWhitespace": false
 }
 ```
 
