@@ -11,6 +11,15 @@
 brew install --cask font-jetbrains-mono-nerd-font
 ```
 
+## Sleep when the lid is closed
+
+Install and start [noclamshell](https://github.com/pirj/noclamshell) to sleep with the lid closed even when an external display is connected:
+
+```bash
+brew install pirj/noclamshell/noclamshell
+brew services start pirj/noclamshell/noclamshell
+```
+
 ## Remap Command-Q in Visual Studio Code
 
 1. In VS Code, press **Shift-Command-P** to open the Command Palette.
